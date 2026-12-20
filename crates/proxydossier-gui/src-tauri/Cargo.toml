@@ -1,0 +1,47 @@
+[package]
+name = "proxydossier-gui"
+description = "ProxyDossier desktop app (Tauri v2). A thin layer over proxydossier-core."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "proxydossier"
+path = "src/main.rs"
+
+[lib]
+name = "proxydossier_gui"
+path = "src/lib.rs"
+
+[features]
+# On by default: the app always loads its own bundled front end (../dist), never a dev server URL,
+# even from a plain `cargo build`. Live reload is opt-in: `npm run dev` in crates/proxydossier-gui
+# and `cargo run -p proxydossier-gui --no-default-features` (loads http://127.0.0.1:5173).
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+proxydossier-core = { path = "../../proxydossier-core" }
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+secrecy.workspace = true
+uuid.workspace = true
+time.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+# Copy of the transfer passphrase to the clipboard, cleared after 30 s. Same crate and
+# settings as the CLI; core never links a clipboard crate.
+arboard.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

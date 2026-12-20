@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/proxydossier-core",
+    "crates/proxydossier-cli",
+    "crates/proxydossier-gui/src-tauri",
+]
+# The desktop app (Tauri v2) is a member but not a default member, so a plain `cargo build` or
+# `cargo test` never needs webkit2gtk / WebView2 / Xcode. Build it with `-p proxydossier-gui` or
+# `--workspace`; its web front end must be built first (`npm run build` in crates/proxydossier-gui).
+default-members = [
+    "crates/proxydossier-core",
+    "crates/proxydossier-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "UNLICENSED"
+publish = false
+repository = ""
+
+# Versions resolved from crates.io on 2026-12-14. Cargo.lock is committed.
+[workspace.dependencies]
+# --- storage / crypto (core) ---
+# 0.44 bundles SQLCipher 4.21.0 on SQLite 3.54.1. `Connection::key(db, key, rekey)`.
+rusqlite              = { version = "0.44.0", features = ["bundled-sqlcipher-vendored-openssl"] }
+argon2                = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize", "parallel"] }
+chacha20poly1305      = { version = "0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+getrandom             = { version = "0.4.4", features = ["std"] }
+sha2                  = "0.11.3"
+secrecy               = "0.10.3"
+zeroize               = { version = "1.9.2", features = ["derive", "std"] }
+
+# --- model / serialization (core) ---
+serde                 = { version = "1.0.230", features = ["derive"] }
+serde_json            = "1.0.157"
+toml                  = "1.2.3"
+uuid                  = { version = "1.29.3", features = ["v7", "serde"] }
+time                  = { version = "0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
+unicode-normalization = "0.1.26"
+strsim                = "0.11.1"
+hex                   = "0.4.3"
+data-encoding         = "2.11.1"
+directories           = "6.0.0"
+
+# --- runtime / errors / logging ---
+tokio                 = { version = "1.54.2", default-features = false, features = ["rt", "sync", "macros", "time"] }
+thiserror             = "2.0.21"
+anyhow                = "1.0.105"
+tracing               = "0.1.44"
+tracing-subscriber    = { version = "0.3.23", features = ["env-filter"] }
+
+# --- cli ---
+clap                  = { version = "4.6.10", features = ["derive", "env", "wrap_help"] }
+rpassword             = "7.5.5"
+dialoguer             = { version = "0.12.1", default-features = false }
+similar               = "3.3.0"
+zxcvbn                = "3.1.2"
+# Clipboard copy of the generated transfer phrase. CLI only, never core. No image support.
+arboard               = { version = "3.7.0", default-features = false }
+
+# --- desktop app (proxydossier-gui only; never core or cli) ---
+tauri                 = { version = "2.13.1", default-features = false, features = ["wry", "common-controls-v6", "x11", "compression"] }
+tauri-build           = "2.8.1"
+# Native open/save dialogs, called from Rust only (the web page is given no dialog permission).
+tauri-plugin-dialog   = "2.9.0"
+
+# --- dev ---
+tempfile              = "3.27.0"
+proptest              = "1.12.0"
+insta                 = "1.49.0"
+assert_cmd            = "2.2.2"
+predicates            = "3.1.4"
+
+[workspace.lints.rust]
+unsafe_code = "deny"            # one audited exception later: core-dump hardening (D11)
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic       = "deny"
+dbg_macro   = "deny"
+todo        = "warn"
+
+[profile.release]
+lto           = "thin"
+codegen-units = 1
+strip         = true
+panic         = "unwind"        # NOT abort: Drop must run so Zeroizing buffers are wiped

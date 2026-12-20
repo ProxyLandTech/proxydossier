@@ -1,0 +1,5 @@
+# Windows (MSVC) only. The pre-built OpenSSL inside SQLCipher points at a .pdb debug file that is
+# not shipped. The linker notes it (LNK4099) and links without that debug info, which is harmless.
+# This hides only that one warning. Remove this file to see it again.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/IGNORE:4099"]

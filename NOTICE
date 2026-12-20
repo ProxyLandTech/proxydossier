@@ -1,0 +1,15 @@
+ProxyDossier third-party notices
+================================
+
+EFF long word list (crates/proxydossier-core/data/eff_large_wordlist.txt)
+-----------------------------------------------------------------------
+The one-time transfer passphrases that `pd vault export` can generate are drawn from the
+"EFF Long Wordlist" published by the Electronic Frontier Foundation (7776 words, for use
+with dice), from "Deep Dive: EFF's New Wordlists for Random Passphrases" (2016):
+
+    https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases
+    https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+
+Copyright Electronic Frontier Foundation. Licensed under the Creative Commons Attribution
+license (CC BY): https://creativecommons.org/licenses/by/4.0/ . The file is included
+unchanged.

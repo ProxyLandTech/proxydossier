@@ -1,0 +1,15 @@
+# gitleaks config: built-in rules + ProxyDossier-specific secrets.
+[extend]
+useDefault = true
+
+[[rules]]
+id          = "proxydossier-recovery-key"
+description = "ProxyDossier vault recovery key"
+regex       = '''PDRK1-[0-9A-HJKMNP-TV-Z]{52}'''
+keywords    = ["PDRK1-"]
+
+[[rules]]
+id          = "sqlcipher-raw-key-literal"
+description = "SQLCipher raw key literal"
+regex       = '''x'[0-9a-fA-F]{64,96}''''
+keywords    = ["x'"]

@@ -1,0 +1,58 @@
+# cargo-deny: supply-chain policy. Run: cargo deny check
+[graph]
+all-features = false
+# The platforms ProxyDossier ships for. Tauri pulls in reqwest/hyper only for Android and iOS
+# (a target-specific dependency of `tauri`), which we do not build, so they are outside this
+# graph. The no-network ban list below stays in force for every platform listed here.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+]
+
+[advisories]
+version = 2
+yanked  = "deny"
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    # sqlcipher-src (bundled SQLCipher/SQLite/libtomcrypt): SQLite blessing = public domain.
+    "blessing",
+    "WTFPL",
+    # clipboard-win and error-code (Windows-only deps of arboard, CLI clipboard copy, D22).
+    # Boost Software License 1.0 is permissive (OSI approved).
+    "BSL-1.0",
+]
+
+[licenses.private]
+ignore = true   # our own crates (publish = false)
+
+[bans]
+multiple-versions = "warn"
+wildcards         = "deny"
+allow-wildcard-paths = true   # internal path deps between our unpublished crates
+# Invariant 5 (no network): these must never enter the graph.
+deny = [
+    { crate = "reqwest" },
+    { crate = "hyper" },
+    { crate = "ureq" },
+    { crate = "rustls" },
+    { crate = "native-tls" },
+    { crate = "tokio-native-tls" },
+    { crate = "keyring" },          # No OS keyring
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git      = "deny"
+allow-registry   = ["https://github.com/rust-lang/crates.io-index"]

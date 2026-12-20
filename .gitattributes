@@ -1,0 +1,18 @@
+# Normalize text to LF in the repo so hashes, fixtures and SQL are identical on every OS.
+* text=auto eol=lf
+
+*.rs    text eol=lf
+*.toml  text eol=lf
+*.sql   text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.py    text eol=lf
+*.ps1   text eol=crlf
+
+# Binary: never diffed or line-converted (and blocked from commits anyway)
+*.pdv      binary
+*.pdk      binary
+*.pdvault  binary
+*.png      binary
+*.ico      binary
