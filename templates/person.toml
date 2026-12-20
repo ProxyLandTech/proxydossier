@@ -1,0 +1,66 @@
+# ProxyDossier person import template  (schema proxydossier.person/1)
+#
+# Fill this in (or have an assistant draft it), then run:
+#     pd template validate <file>      check the file offline (no vault, no passphrase)
+#     pd import <file> --dry-run       resolve against your vault and show the plan
+#     pd import <file>                 show the plan and ask YOU to confirm. Nothing is saved
+#                                      without your typing "y" at the terminal.
+# Leave out anything you do not know. Use example.org / 555-01xx values for practice only.
+# Sources record where a fact came from; they are never graded.
+
+schema = "proxydossier.person/1"
+
+[person]
+mode         = "create"                 # "create" | "merge"  (merge needs uuid here or --merge-into)
+# uuid       = "0193…"                  # the person to merge into
+display_name = "Jane Q. Example"
+given_name   = "Jane"
+middle_name  = "Quinn"
+family_name  = "Example"
+birth_date   = "1984-06"                # YYYY | YYYY-MM | YYYY-MM-DD
+summary      = "Vendor onboarding point of contact."
+tags         = ["vendor", "case-2026-014"]
+cite         = [{ field = "birth_date", source = "s1" }]
+
+[[aliases]]
+kind  = "nickname"                      # aka | legal | maiden | nickname | handle | transliteration | other
+value = "JQE"
+cite  = [{ source = "s2" }]
+
+[[aliases]]
+kind     = "handle"
+platform = "github"
+value    = "jqexample"
+cite     = [{ source = "s2" }]
+
+[[fields]]
+key   = "email"                         # email | phone | url | address | city | region | country | employer | job_title | occupation
+label = "work"
+value = "jane@example.org"
+cite  = [{ source = "s1", locator = "p.2" }]
+
+[[fields]]
+key   = "city"
+value = "Springfield"
+
+[[notes]]
+title = "Initial intake"
+body  = """
+Met on onboarding call. Prefers email over phone.
+"""
+
+# [[relationships]]                     # the other person must already be in the vault
+# type        = "colleague"             # parent | child | sibling | spouse | partner | relative | friend | colleague | associate | employs | employed_by | ...
+# to          = { name = "John Example" }   # or { uuid = "…" }; must match exactly one person
+# description = "Same vendor team"
+
+[sources.s1]                            # local keys, used only inside this file
+kind        = "document"                # url | document | record | interview | observation | other
+title       = "Vendor intake form"
+uri         = "file:./intake/jane-example.pdf"   # if the file is reachable, pd records its sha256
+
+[sources.s2]
+kind         = "url"
+title        = "Team page"
+uri          = "https://example.org/about"
+retrieved_at = 2026-12-10T15:04:00Z

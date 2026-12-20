@@ -1,0 +1,113 @@
+/*
+ * ProxyLand brand tokens.
+ *
+ * This file holds only brand values: colour, type, radius, elevation, motion. It names nothing
+ * specific to ProxyDossier. Components use the semantic names
+ * (--pl-accent, --pl-surface, ...), never the raw palette, so a theme only changes this file.
+ */
+
+:root {
+  /* palette: blue accent, white and silver-grey neutrals */
+  --pl-blue-700: #1d4ed8;
+  --pl-blue-600: #2563eb;
+  --pl-blue-500: #3b82f6;
+  --pl-blue-100: #dce7fc;
+  --pl-grey-900: #111827;
+  --pl-grey-600: #4b5563;
+  --pl-grey-200: #e6ebf2;
+  --pl-grey-100: #f3f5f9;
+  --pl-white: #ffffff;
+  --pl-amber-800: #92400e;
+  --pl-amber-100: #fef3c7;
+  --pl-green-800: #166534;
+  --pl-red-700: #b91c1c;
+  --pl-red-100: #fee2e2;
+
+  /* semantic colours (light) */
+  --pl-bg: var(--pl-grey-100);
+  --pl-surface: var(--pl-white);
+  --pl-surface-muted: var(--pl-grey-100);
+  --pl-ink: var(--pl-grey-900);
+  --pl-ink-muted: var(--pl-grey-600);
+  --pl-line: var(--pl-grey-200);
+  --pl-accent: var(--pl-blue-700);
+  --pl-accent-ink: var(--pl-white);
+  --pl-link: var(--pl-blue-700);
+  --pl-tint: var(--pl-blue-100);
+  --pl-tint-ink: var(--pl-blue-700);
+  --pl-warn-bg: var(--pl-amber-100);
+  --pl-warn-ink: var(--pl-amber-800);
+  --pl-ok-ink: var(--pl-green-800);
+  --pl-danger-bg: var(--pl-red-100);
+  --pl-danger-ink: var(--pl-red-700);
+  --pl-disabled-bg: var(--pl-grey-200);
+  --pl-disabled-ink: var(--pl-grey-600);
+  --pl-overlay: rgb(11 18 32 / 0.42);
+  --pl-focus: var(--pl-blue-600);
+  --pl-backdrop: linear-gradient(180deg, #f6f8fb 0%, #dfe5ef 100%);
+  /* app frame: navigation rail and list pane */
+  --pl-rail: #e8edf5;
+  --pl-pane: var(--pl-white);
+
+  /* type: Inter, bundled; 15 px base */
+  --pl-font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pl-text-xs: 12px;
+  --pl-text-sm: 13px;
+  --pl-text-md: 14px;
+  --pl-text-base: 15px;
+  --pl-text-lg: 17px;
+  --pl-text-xl: 22px;
+  --pl-text-2xl: 24px;
+  --pl-text-3xl: 28px;
+
+  /* shape */
+  --pl-radius-sm: 8px;
+  --pl-radius-md: 10px;
+  --pl-radius-lg: 12px;
+  --pl-radius-xl: 16px;
+  --pl-radius-2xl: 24px;
+  --pl-radius-pill: 999px;
+
+  /* elevation */
+  --pl-shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --pl-shadow-pop: 0 12px 32px rgb(10 18 33 / 0.16);
+  --pl-shadow-dialog: 0 20px 48px rgb(10 18 33 / 0.22);
+
+  /* motion: short, and off when the system asks for reduced motion */
+  --pl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pl-duration: 160ms;
+}
+
+/* Dark is a choice, not automatic: the product sets data-theme="dark" on <html> when the person
+   picks it. Light is the default. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pl-rail: #111a2b;
+  --pl-pane: #0f1726;
+  --pl-bg: #0b1220;
+  --pl-surface: #111a2b;
+  --pl-surface-muted: #0f1726;
+  --pl-ink: #e7ebf2;
+  --pl-ink-muted: #a6b0c2;
+  --pl-line: #243049;
+  --pl-accent: var(--pl-blue-600);
+  --pl-accent-ink: #ffffff;
+  --pl-link: #93b4ff;
+  --pl-tint: #1b2b52;
+  --pl-tint-ink: #b9cdfa;
+  --pl-warn-bg: #3a2a0c;
+  --pl-warn-ink: #f8d58a;
+  --pl-ok-ink: #86efac;
+  --pl-danger-bg: #3b1414;
+  --pl-danger-ink: #fca5a5;
+  --pl-disabled-bg: #1e293b;
+  --pl-disabled-ink: #94a3b8;
+  --pl-overlay: rgb(0 0 0 / 0.55);
+  --pl-backdrop: linear-gradient(180deg, #0e1626 0%, #0a101c 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pl-duration: 0ms;
+  }
+}
