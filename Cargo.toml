@@ -54,7 +54,7 @@ tracing-subscriber    = { version = "0.3.23", features = ["env-filter"] }
 
 # --- cli ---
 clap                  = { version = "4.6.10", features = ["derive", "env", "wrap_help"] }
-rpassword             = "7.5.5"
+rpassword             = "8.0.0"
 dialoguer             = { version = "0.12.1", default-features = false }
 similar               = "3.3.0"
 zxcvbn                = "3.1.2"
